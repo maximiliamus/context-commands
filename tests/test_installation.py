@@ -257,10 +257,11 @@ try {
                         target.symlink_to(original)
                     except (OSError, NotImplementedError) as error:
                         self.skipTest("Creating symlinks is unavailable: " + str(error))
+                    link_destination = target.readlink()
                     for script in (self.install_script, self.update_script):
                         self.invoke(shell, script, folder, success=False)
                         self.assertTrue(target.is_symlink())
-                        self.assertEqual(target.readlink(), original)
+                        self.assertEqual(target.readlink(), link_destination)
                         if not broken:
                             self.assertEqual(original.read_bytes(), b"Do not overwrite the link target.\n")
 

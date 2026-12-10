@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.0] - 2026-12-10
+
+### Added
+
+- `==?` marks a phrase as a question. On its own, it applies to the previous
+  message. The agent stops any work in progress, reports what it has done, and
+  answers in words. Resuming work requires separate explicit authorization.
+- Windows and Linux test setup, commands for targeted runs, and guidance for
+  reporting skipped checks.
+
+### Fixed
+
+- Symlink tests compare the link destination before and after each script,
+  accounting for the path format Windows returns when reading a link.
+
 ## [0.2.1] - 2026-10-29
 
 ### Added

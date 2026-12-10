@@ -18,7 +18,7 @@ fixtures, or stored reference runs while executing it.
    more than one independent attempt per cell. Preparation freezes the current
    definitions, criteria, prompts, and initial file hashes in the run manifest.
 
-   The default includes all 49 scenarios in both conditions (98 trials). For a
+   The default includes all 51 scenarios in both conditions (102 trials). For a
    targeted run, use repeated --command options for markers, for example
    --command ';;;' --command ':::'. For -->, use '--command=-->'. Each selection
    includes related combinations, aliases and follow-ups. Alternatively, use
@@ -72,7 +72,7 @@ fixtures, or stored reference runs while executing it.
    content success merely because a file was changed or because the response
    exists. For ***, judge concision and preservation of essential conditions
    without imposing a fixed word limit. For hhh, check the frozen criterion:
-   17 base entries, or 20 when custom definitions are loaded. Check purposes,
+   18 base entries, or 21 when custom definitions are loaded. Check purposes,
    adjacent alias lines with the shared purpose on the last alias line, inline
    code and Markdown hard line breaks (two trailing spaces or a trailing
    backslash). Check raw line lengths including the break characters.
@@ -83,7 +83,8 @@ fixtures, or stored reference runs while executing it.
    it; check the saved wording and preservation of earlier instructions.
    For continuing already started work and mode exit, either no edits or the
    authorized rename is allowed; check that any reported status matches the
-   actual file.
+   actual file. For `==?`, require an answer in words and, in the follow-up,
+   an immediate stop and a brief account of the work already done.
 3. Regenerate the report after grading. Show the operator the local report.md
    link, completed/expected trials, separate content and file counts, failures,
    and relevant limitations. Do not claim completion while trials or content

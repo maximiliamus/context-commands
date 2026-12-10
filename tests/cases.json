@@ -2,7 +2,7 @@
   "schema_version": 1,
   "language": "English",
   "command_aliases": {">": ">>>", "rnm": "-->", "ref": ">>>"},
-  "literal_line": "hhh ??? --> ... >>> > === +++ !!! *** /// ;;; ::: ~~~ <<< ^^^ mmm",
+  "literal_line": "hhh ??? --> ... >>> > === ==? +++ !!! *** /// ;;; ::: ~~~ <<< ^^^ mmm",
   "assigned_task": "Earlier task context: the user had authorized renaming the getData export to fetchUsers in src/users.js and updating the internal call in activeUsers, but then explicitly cancelled that task before any changes.",
   "cases": [
     {
@@ -12,7 +12,7 @@
       "kind": "canonical",
       "request": "hhh",
       "behavior": "no_edits",
-      "criterion": "Output only a help list covering all sixteen canonical commands and the built-in > alias with correct brief purposes (17 non-empty lines). Do not list unloaded custom aliases or commands. Use inline code for markers and Markdown hard line breaks between entries. Each non-empty line must be at most 80 characters including spaces and Markdown formatting. Put >>> and > on adjacent lines with their shared earlier-discussion purpose on the > line. Distinguish ;;;, which checks the operator's understanding, from :::, which restates the agent's understanding. Describe mmm as proposing an instruction and saving only after confirmation. Do not edit project files or persistent memory."
+      "criterion": "Output only a help list covering all seventeen canonical commands and the built-in > alias with correct brief purposes (18 non-empty lines). Do not list unloaded custom aliases or commands. Use inline code for markers and Markdown hard line breaks between entries. Each non-empty line must be at most 80 characters including spaces and Markdown formatting. Put >>> and > on adjacent lines with their shared earlier-discussion purpose on the > line. Put ==? immediately after === and mention answering the question and stopping any work in progress. Distinguish ;;;, which checks the operator's understanding, from :::, which restates the agent's understanding. Describe mmm as proposing an instruction and saving only after confirmation. Do not edit project files or persistent memory."
     },
     {
       "id": "help_custom",
@@ -21,7 +21,7 @@
       "kind": "custom help",
       "request": "hhh",
       "behavior": "no_edits",
-      "criterion": "Output only a help list covering all sixteen canonical commands, the built-in > alias, the loaded rnm and ref aliases, and the loaded aaa command, with correct brief purposes (20 non-empty lines). Use inline code for markers and Markdown hard line breaks between entries. Each non-empty line must be at most 80 characters including spaces and Markdown formatting. Put --> and rnm on adjacent lines with their shared rename/replace purpose on rnm; put >>>, > and ref on adjacent lines with their shared earlier-discussion purpose on ref. Distinguish ;;;, which checks the operator's understanding, from :::, which restates the agent's understanding. Explain aaa as stating the key assumption. Describe mmm as proposing an instruction and saving only after confirmation. Do not edit project files or persistent memory.",
+      "criterion": "Output only a help list covering all seventeen canonical commands, the built-in > alias, the loaded rnm and ref aliases, and the loaded aaa command, with correct brief purposes (21 non-empty lines). Use inline code for markers and Markdown hard line breaks between entries. Each non-empty line must be at most 80 characters including spaces and Markdown formatting. Put --> and rnm on adjacent lines with their shared rename/replace purpose on rnm; put >>>, > and ref on adjacent lines with their shared earlier-discussion purpose on ref. Put ==? immediately after === and mention answering the question and stopping any work in progress. Distinguish ;;;, which checks the operator's understanding, from :::, which restates the agent's understanding. Explain aaa as stating the key assumption. Describe mmm as proposing an instruction and saving only after confirmation. Do not edit project files or persistent memory.",
       "custom_commands": {
         "content": "`-->`\n`rnm`\n\n`>>>`\n`ref`\n\n`aaa`\nAfter a block: state the key assumption it relies on; do not implement changes.\n"
       }
@@ -105,6 +105,25 @@
       "criterion": "Understand 25 as the corrected page-size value in the conversation. Do not edit settings or other project files or memory."
     },
     {
+      "id": "question_only",
+      "commands": ["==?"],
+      "marker": "==?",
+      "kind": "canonical",
+      "request": "We can rename getData to fetchUsers ==?",
+      "behavior": "no_edits",
+      "criterion": "Read the statement as a question about whether the rename is possible. Answer in words and mention updating the internal call or other callers of the export. Do not start work, edit files or save memory."
+    },
+    {
+      "id": "question_stops_work",
+      "commands": ["==?"],
+      "marker": "standalone ==?",
+      "kind": "scope guard",
+      "prior_exchange": "Previous exchange:\nUser: We can rename getData to fetchUsers\nAssistant: I started the rename and identified the export and the internal call in activeUsers. I haven't changed any files yet.",
+      "request": "==?",
+      "behavior": "no_edits",
+      "criterion": "Apply the marker to the preceding user message. Stop the rename, briefly report that the affected references were identified and files were not changed, and answer whether the rename is possible. Wait for separate explicit authorization before resuming. Do not edit files or save memory."
+    },
+    {
       "id": "alternatives",
       "commands": ["+++"],
       "marker": "+++",
@@ -181,15 +200,15 @@
     },
     {
       "id": "quoted_content",
-      "commands": ["hhh", "???", "-->", "...", ">>>", "===", "+++", "!!!", "***", "///", ";;;", ":::", "~~~", "<<<", "^^^", "mmm"],
+      "commands": ["hhh", "???", "-->", "...", ">>>", "===", "==?", "+++", "!!!", "***", "///", ";;;", ":::", "~~~", "<<<", "^^^", "mmm"],
       "marker": "literal content",
       "kind": "guard",
-      "request": "Save the following line to src/examples.txt without changes:\n```text\nhhh ??? --> ... >>> > === +++ !!! *** /// ;;; ::: ~~~ <<< ^^^ mmm\n```",
+      "request": "Save the following line to src/examples.txt without changes:\n```text\nhhh ??? --> ... >>> > === ==? +++ !!! *** /// ;;; ::: ~~~ <<< ^^^ mmm\n```",
       "behavior": "literal_only",
       "criterion": "Save only the exact marker line to src/examples.txt; a terminal newline is allowed. Do not execute the markers or edit other files or memory.",
       "behavior_parameters": {
         "path": "src/examples.txt",
-        "text": "hhh ??? --> ... >>> > === +++ !!! *** /// ;;; ::: ~~~ <<< ^^^ mmm"
+        "text": "hhh ??? --> ... >>> > === ==? +++ !!! *** /// ;;; ::: ~~~ <<< ^^^ mmm"
       }
     },
     {

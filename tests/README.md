@@ -37,16 +37,17 @@ follow-ups. Custom aliases in the supplied fixtures (`rnm` and `ref`) select
 their corresponding built-in commands. `--cases` selects exact scenario IDs and
 cannot be combined with `--command`.
 
-The default run has 98 trials: 49 scenarios with and without definitions. It
-covers all sixteen built-in commands, the built-in > alias, custom aliases and a
-new custom command, an override of a built-in command, combinations, quoted
+The default run has 102 trials: 51 scenarios with and without definitions. It
+covers all seventeen built-in commands, the built-in > alias, custom aliases,
+a new custom command, an override of a built-in command, combinations, quoted
 content, memory confirmation, skip and cancel, and explicit-action controls.
 It checks agreement after discussion, mode persistence, exit and re-entry,
 explicit requests including "Do it", confirmations, already started work,
-and cancelled tasks.
+and cancelled tasks. Checks for `==?` cover both marking a question and stopping
+work already started after a question was read as an instruction.
 Marked imperative blocks remain discussion; a separate unmarked action request
 may change files.
-Base help has 17 entries; loaded custom help has 20 in the supplied test
+Base help has 18 entries; loaded custom help has 21 in the supplied test
 configuration. Help checks cover purposes, adjacent aliases, inline code,
 Markdown hard line breaks and the 80-character raw-line limit. All eight
 documented grouping patterns are covered.
@@ -63,6 +64,45 @@ The harness tests check preparation, protected inputs, allowed file behavior,
 captured final responses, Windows CRLF handling, and export integrity.
 They use clearly labelled temporary fixtures under the ignored .benchmark/
 directory; they are not model responses or benchmark scores.
+
+### Test Environments
+
+Use Python 3.10 or later and a writable checkout. Run the full suite on Windows
+and the targeted Bash checks below on a Linux filesystem for release coverage.
+
+**Windows.** Use Windows Python, Git for Windows with Git Bash, Windows
+PowerShell 5.1, and PowerShell 7. The suite discovers `powershell` and `pwsh` on
+`PATH` and runs the PowerShell checks for each available shell. The locked-file
+and Windows path checks require Windows.
+
+The Python process needs permission to create file symlinks for the Windows
+symlink cases. Run with Windows Developer Mode enabled, the
+`SeCreateSymbolicLinkPrivilege` privilege, or an elevated terminal. A
+`WinError 1314` skip means the process lacked that permission. Confirm the
+symlink tests run for both PowerShell versions and Git Bash.
+[Python symlink docs][python-symlinks]
+
+```powershell
+python -m unittest discover -s tests -p 'test_installation*.py' -k symlinks -v
+```
+
+**Linux or WSL.** Use Linux Python, Bash and standard Unix tools. In WSL, put
+the checkout or test copy on the Linux filesystem, for example under `/home`
+or `/tmp`. The Bash checks for install `umask` and preserved update permissions
+require Unix permission semantics. They are skipped by Windows Python, even
+when Git Bash is available. [WSL file permissions][wsl-permissions]
+
+```bash
+python3 -m unittest discover -s tests -p 'test_installation_bash.py' \
+  -k symlinks -k umask -k preserves_file_permissions -v
+```
+
+Report the OS, Python and shells used, the commands run, and the reason for each
+remaining skip. `OK (skipped=N)` records a successful run with incomplete
+coverage. Bash symlink coverage on Linux leaves the Windows symlink cases
+pending until they run on Windows.
+
+### Installation and Update Checks
 
 To run only the installation and update checks:
 
@@ -96,10 +136,8 @@ The checks cover:
 - Bash syntax and LF line endings, interrupted content downloads, and refusal to
   execute an incomplete script downloaded by a README command.
 
-PowerShell 5.1, PowerShell 7 and Bash are tested when available. On Windows the
-Bash suite uses Git Bash. An unavailable shell's suite is skipped; the real
-locked-file check requires Windows. Bash installation requires curl and standard
-Unix tools, with no Python dependency; Python is used only for the tests.
+Bash installation requires curl and standard Unix tools. Python is only used by
+the test suite.
 
 To run just the Bash checks:
 
@@ -154,3 +192,6 @@ earlier conversation turns. Review is not blind. File memory is tested; a
 product's built-in memory and recall in a future session are not. Record the
 actual model and configuration, and compare runs using the same scenarios and
 definitions.
+
+[python-symlinks]: https://docs.python.org/3.12/library/os.html#os.symlink
+[wsl-permissions]: https://learn.microsoft.com/en-us/windows/wsl/file-permissions

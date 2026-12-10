@@ -1,5 +1,5 @@
 ---
-version: 0.2.1
+version: 0.3.0
 update_instructions: https://github.com/maximiliamus/context-commands#update
 ---
 
@@ -31,13 +31,14 @@ update_instructions: https://github.com/maximiliamus/context-commands#update
 
 `hhh`
 On its own: show only the list of all available commands, including hhh and any
-custom commands and aliases defined below, with a brief purpose for each. Use
-inline code for markers and Markdown hard line breaks between entries (two
-trailing spaces or a trailing backslash). One command and purpose per line,
-at most 80 characters including spaces and formatting. Put aliases on adjacent
-lines with their shared purpose on the last line. For `;;;` and `:::`, make clear
-whose understanding each command addresses. For `mmm`, state that saving
-requires confirmation.
+custom commands and aliases defined below, with a brief purpose for each. List
+built-in commands in the order below. Use inline code for markers and Markdown
+hard line breaks between entries (two trailing spaces or a trailing backslash).
+Use one command and purpose per line, at most 80 characters including spaces and
+formatting. Put aliases on adjacent lines with their shared purpose on the last
+line. For `;;;` and `:::`, make clear whose understanding each command addresses.
+For `==?`, mention answering the question and stopping work in progress. For
+`mmm`, state that saving requires confirmation.
 
 `???`
 After a block: "What do you think?" Evaluate it critically, suggest additions or
@@ -59,6 +60,12 @@ levels produced by `>>>` for some harnesses.
 `===`
 Between blocks: "Typo / mistake". Understand the first block as the second in
 the conversation.
+
+`==?`
+After a block, read that block as a question. On its own, it applies to the
+operator's immediately preceding message. If any work in the chat is in progress,
+stop it all and briefly report what has been done so far. Answer the question in
+words only. Resume work only after separate explicit authorization.
 
 `+++`
 After a block: suggest additional options or alternatives.

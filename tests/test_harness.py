@@ -81,7 +81,7 @@ class HarnessTests(unittest.TestCase):
     def test_default_plan_and_pending_results(self):
         self.invoke(REPO / "tests/benchmark.py", "prepare", "--output", self.run)
         manifest = json.loads((self.run / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["planned_trials"], 98)
+        self.assertEqual(manifest["planned_trials"], 102)
         self.assertEqual(manifest["schema_version"], 3)
         results = self.report()
         self.assertFalse(results["trials"])

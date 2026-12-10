@@ -46,7 +46,8 @@ General agreement does not authorize action. Propose new actions and wait for
 authorization; clarify unclear intent or scope. A marked
 block, including an imperative or a reference to earlier work, is not an action
 request. Quoted or supplied literal text is content. Work already started may
-continue unless stopped.
+continue unless stopped. The `==?` command explicitly stops all work in progress
+in the chat before the agent answers the question.
 
 For `mmm`, derive a future instruction, show its wording and interpretation,
 and ask whether to add it. Save only after explicit confirmation, preserving
@@ -73,9 +74,18 @@ the `version` values; matching versions leave the file untouched even when its
 body has local edits. Do not use body comparisons or content hashes to decide
 whether to update.
 
-Keep command definitions and examples in that reference, setup and usage entry
-points in [README.md](README.md), and design rationale here. Keep instructions
-concise while retaining the conditions needed to interpret each command.
+Use the README to introduce the project and show how to get started, install,
+and update. Use a representative example to explain the command format. Add an
+example when it teaches a different workflow.
+
+Keep individual command definitions, examples, and list order in the command
+reference. Place related commands together and keep the order in `hhh` aligned
+with the reference. Keep design rationale here and preserve the conditions
+needed to interpret each command.
+
+Use the changelog to describe new capabilities, changes in behavior, and any
+steps users need to take. Mention list order when the order itself changes how
+users find or use commands.
 
 ## Test the Documented Meaning
 
@@ -86,6 +96,15 @@ overrides, combinations, and the confirmation states of `mmm`.
 Base criteria on documented behavior. Introduce numeric limits only when they
 are part of the command definition or the user's request; a summary does not
 have an implicit word limit.
+
+When checking that an operation preserves a file or link, capture its state
+before the operation and compare it afterward. Read a symlink destination
+through the same API both times so the comparison respects the platform's
+path format.
+
+For release checks, follow the documented Windows and Linux test environments.
+Report the environments used and the reason for each skip, and identify any
+coverage still pending. [Test environments](tests/README.md#test-environments)
 
 Use fresh participants and freeze inputs and criteria before a benchmark run.
 Preserve original answers, failed attempts, and frozen inputs when grading a run.
