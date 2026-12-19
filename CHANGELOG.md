@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1] - 2026-12-20
+
+### Changed
+
+- When you refer or return to an earlier discussion, the agent now checks
+  the chat history if it is unsure which passage you mean or what conditions
+  applied. It explains any uncertainty that remains.
+
 ## [0.3.0] - 2026-12-10
 
 ### Added
